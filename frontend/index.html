@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Sistema de predicción de abandono bancario con Machine Learning. Clasifica clientes como 'Se Queda' o 'Abandona' usando Regresión Logística y Red Neuronal.">
+    <title>ChurnGuard · Predicción de Abandono Bancario</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="#inicio" class="nav-logo">
+                <span class="logo-icon">◈</span>
+                <span class="logo-text">Churn<span class="logo-accent">Guard</span></span>
+            </a>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#inicio" class="nav-link active" data-section="inicio">Inicio</a></li>
+                <li><a href="#individual" class="nav-link" data-section="individual">Predicción</a></li>
+                <li><a href="#lote" class="nav-link" data-section="lote">Lote CSV</a></li>
+                <li><a href="#resultados" class="nav-link" data-section="resultados">Métricas</a></li>
+            </ul>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Menú">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ═══════════════════ HERO ═══════════════════ -->
+    <section id="inicio" class="hero-section">
+        <div class="hero-bg-orbs">
+            <div class="orb orb-1"></div>
+            <div class="orb orb-2"></div>
+            <div class="orb orb-3"></div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">🏦 Machine Learning · Banca</div>
+                <h1 class="hero-title">
+                    Predice el <span class="gradient-text">abandono</span> de tus clientes bancarios
+                </h1>
+                <p class="hero-subtitle">
+                    Sistema inteligente de clasificación binaria que analiza el perfil financiero 
+                    de cada cliente y determina su probabilidad de abandonar el banco, 
+                    utilizando Regresión Logística y Redes Neuronales.
+                </p>
+                <div class="hero-actions">
+                    <a href="#individual" class="btn btn-primary">
+                       </span> Predecir Ahora
+                    </a>
+                    <a href="#resultados" class="btn btn-outline">
+                        </span> Ver Métricas
+                    </a>
+                </div>
+            </div>
+
+            <!-- CARDS INFO -->
+            <div class="info-grid">
+                <div class="info-card" data-delay="0">
+                    <div class="info-card-icon"></div>
+                    <h3>Dataset</h3>
+                    <p>Bank Customer Churn — Dataset sintético bancario</p>
+                    <ul class="info-list">
+                        <li>1,000 muestras</li>
+                        <li>10 características</li>
+                        <li>2 clases: Se Queda / Abandona</li>
+                    </ul>
+                </div>
+                <div class="info-card" data-delay="100">
+                    <div class="info-card-icon"></div>
+                    <h3>Modelos</h3>
+                    <p>Dos algoritmos de clasificación entrenados:</p>
+                    <ul class="info-list">
+                        <li>Regresión Logística</li>
+                        <li>Red Neuronal (MLP)</li>
+                    </ul>
+                </div>
+                <div class="info-card" data-delay="200">
+                    <div class="info-card-icon"></div>
+                    <h3>¿Qué predice?</h3>
+                    <p>Con base en datos financieros del cliente:</p>
+                    <ul class="info-list">
+                        <li>🟢 <strong>Se Queda</strong> — cliente fiel</li>
+                        <li>🔴 <strong>Abandona</strong> — riesgo de fuga</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- METRICS OVERVIEW -->
+            <div class="metrics-overview" id="metrics-overview">
+                <h2 class="section-subtitle">Rendimiento de los Modelos</h2>
+                <div id="metrics-overview-content">
+                    <p class="loading-text">Cargando métricas…</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ PREDICCIÓN INDIVIDUAL ═══════════════════ -->
+    <section id="individual" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Predicción Individual</span>
+                <h2 class="section-title">Analiza un Cliente</h2>
+                <p class="section-desc">Ingresa los datos del cliente bancario para obtener una predicción inmediata sobre su riesgo de abandono.</p>
+            </div>
+
+            <div class="prediction-layout">
+                <div class="form-card">
+                    <form id="predict-form">
+                        <div class="form-grid" id="form-fields">
+                            <!-- Campos generados dinámicamente -->
+                        </div>
+
+                        <div class="form-actions">
+                            <div class="model-selector">
+                                <label class="model-label">Modelo:</label>
+                                <div class="model-toggle" id="model-toggle-individual">
+                                    <button type="button" class="model-btn active" data-model="logistic_regression">
+                                        Reg. Logística
+                                    </button>
+                                    <button type="button" class="model-btn" data-model="neural_network">
+                                        Red Neuronal
+                                    </button>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary btn-lg" id="btn-predict">
+                                </span> Predecir
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- RESULTADO -->
+                <div class="result-card" id="result-card" style="display:none;">
+                    <div class="result-header">
+                        <h3>Resultado de la Predicción</h3>
+                    </div>
+                    <div class="result-body" id="result-body">
+                        <!-- Resultado dinámico -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ PREDICCIÓN POR LOTE ═══════════════════ -->
+    <section id="lote" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Predicción por Lote</span>
+                <h2 class="section-title">Procesa un CSV Completo</h2>
+                <p class="section-desc">Sube un archivo CSV con múltiples clientes y obtén predicciones masivas al instante.</p>
+            </div>
+
+            <div class="batch-layout">
+                <div class="upload-card">
+                    <div class="upload-zone" id="upload-zone">
+                        <div class="upload-icon">📄</div>
+                        <h3>Arrastra tu archivo CSV aquí</h3>
+                        <p>o haz clic para seleccionar</p>
+                        <span class="upload-hint">El CSV debe contener las 10 columnas de features</span>
+                        <input type="file" id="csv-file" accept=".csv" hidden>
+                    </div>
+                    <div id="file-info" class="file-info" style="display:none;"></div>
+
+                    <div class="batch-controls">
+                        <div class="model-selector">
+                            <label class="model-label">Modelo:</label>
+                            <div class="model-toggle" id="model-toggle-batch">
+                                <button type="button" class="model-btn active" data-model="logistic_regression">
+                                    Reg. Logística
+                                </button>
+                                <button type="button" class="model-btn" data-model="neural_network">
+                                    Red Neuronal
+                                </button>
+                            </div>
+                        </div>
+                        <div class="batch-btns">
+                            <button class="btn btn-secondary" id="btn-download-sample">
+                                ⬇ Descargar CSV de ejemplo
+                            </button>
+                            <button class="btn btn-primary" id="btn-predict-batch" disabled>
+                                </span> Predecir Lote
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RESULTADOS LOTE -->
+                <div id="batch-results" class="batch-results" style="display:none;">
+                    <div class="batch-results-header">
+                        <h3>Resultados del Lote</h3>
+                        <span class="badge" id="batch-count"></span>
+                    </div>
+                    <div class="table-wrapper">
+                        <table class="results-table" id="batch-table">
+                            <thead></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+
+                    <!-- METRICAS LOTE -->
+                    <div id="batch-metrics-section" style="display:none;">
+                        <h4 class="metrics-subtitle">Métricas del Lote</h4>
+                        <div class="metrics-row" id="batch-metrics-row"></div>
+                        <div class="cm-container">
+                            <h4>Matriz de Confusión — Lote</h4>
+                            <img id="cm-batch-img" src="" alt="Matriz de confusión" class="cm-image">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ RESULTADOS ═══════════════════ -->
+    <section id="resultados" class="section section-dark">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Evaluación del Modelo</span>
+                <h2 class="section-title">Resultados del Entrenamiento</h2>
+                <p class="section-desc">Métricas y matrices de confusión obtenidas con el conjunto de prueba (20% del dataset).</p>
+            </div>
+
+            <div class="results-grid" id="training-results">
+                <!-- Generado dinámicamente -->
+            </div>
+
+            <!-- COMPARACIÓN -->
+            <div class="comparison-card" id="comparison-card">
+                <h3>Comparación Global</h3>
+                <div class="comparison-bars" id="comparison-bars"></div>
+            </div>
+
+            <!-- INTERPRETACIÓN -->
+            <div class="interpretation-card">
+                <h3>Interpretación de Métricas</h3>
+                <div class="interp-grid">
+                    <div class="interp-item">
+                        <div class="interp-label">Accuracy</div>
+                        <div class="interp-desc">Porcentaje total de predicciones correctas.</div>
+                    </div>
+                    <div class="interp-item">
+                        <div class="interp-label">Precision</div>
+                        <div class="interp-desc">De las muestras clasificadas como "Abandona", ¿cuántas realmente lo son?</div>
+                    </div>
+                    <div class="interp-item">
+                        <div class="interp-label">Recall</div>
+                        <div class="interp-desc">De todos los clientes que realmente abandonan, ¿cuántos detectamos?</div>
+                    </div>
+                    <div class="interp-item">
+                        <div class="interp-label">F1 Score</div>
+                        <div class="interp-desc">Media armónica entre Precision y Recall. Ideal cuando las clases están desbalanceadas.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════ FOOTER ═══════════════════ -->
+    <footer class="footer">
+        <div class="container">
+            <p>ChurnGuard · Predicción de Abandono Bancario con ML · Proyecto Académico</p>
+            <p class="footer-note">TRABAJO FINAL ANALITICA DE DATOS.</p>
+             <p class="footer-note">AUTOR: JULIAN ARCÓN DURANGO.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
